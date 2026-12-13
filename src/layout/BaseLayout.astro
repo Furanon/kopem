@@ -1,0 +1,152 @@
+---
+import Navbar from '@sections/Navbar.astro';
+import Footer from '@sections/Footer.astro';
+import { ClientRouter } from 'astro:transitions';
+import { SEO, type Props as SEOProps } from 'astro-seo';
+import { AstroFont } from 'astro-font';
+import '@styles/global.css';
+import {
+  barePath,
+  langFromPath,
+  localizePath,
+  strings,
+  withBase,
+  type Lang,
+} from '@/i18n';
+import { kopem } from '@/data/kopem';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Lang;
+  seo?: SEOProps;
+}
+
+const { title, description, lang: langProp, seo } = Astro.props;
+const lang = langProp ?? langFromPath(Astro.url.pathname);
+const s = strings(lang);
+const site = kopem(lang).site;
+
+const canonical = new URL(
+  localizePath(barePath(Astro.url.pathname), lang),
+  Astro.site ?? Astro.url.origin
+).href;
+const englishUrl = new URL(
+  localizePath(barePath(Astro.url.pathname), 'en'),
+  Astro.site ?? Astro.url.origin
+).href;
+const malayUrl = new URL(
+  localizePath(barePath(Astro.url.pathname), 'ms'),
+  Astro.site ?? Astro.url.origin
+).href;
+
+const pageTitle =
+  seo?.title ??
+  (title ? `${title} | KOPEM` : `KOPEM — ${site.tagline}`);
+const pageDescription = seo?.description ?? description ?? site.description;
+const socialImage = new URL(
+  withBase('/social.png'),
+  Astro.site ?? Astro.url.origin
+).href;
+---
+
+<html lang={lang === 'ms' ? 'ms-MY' : 'en'} class="scroll-pt-32">
+  <head>
+    <SEO
+      charset="utf-8"
+      title={pageTitle}
+      description={pageDescription}
+      canonical={canonical}
+      openGraph={{
+        basic: {
+          title: pageTitle,
+          type: 'website',
+          image: socialImage,
+          url: canonical,
+        },
+        optional: {
+          description: pageDescription,
+          locale: lang === 'ms' ? 'ms_MY' : 'en_US',
+          siteName: 'KOPEM',
+        },
+      }}
+      twitter={{
+        card: 'summary_large_image',
+        title: pageTitle,
+        description: pageDescription,
+        image: socialImage,
+        imageAlt: 'KOPEM — Koperasi Pemandu-Pemandu E-Hailing Malaysia',
+      }}
+      extend={{
+        link: [
+          { rel: 'icon', href: withBase('/icon.svg'), type: 'image/svg+xml' },
+          { rel: 'apple-touch-icon', href: withBase('/apple-touch-icon.png') },
+          { rel: 'manifest', href: withBase('/manifest.webmanifest') },
+          { rel: 'alternate', hreflang: 'ms-MY', href: malayUrl },
+          { rel: 'alternate', hreflang: 'en', href: englishUrl },
+          { rel: 'alternate', hreflang: 'x-default', href: malayUrl },
+        ],
+        meta: [
+          { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+          { name: 'generator', content: `${Astro.generator}` },
+          { name: 'theme-color', content: '#0c1b40' },
+        ],
+      }}
+    />
+
+    <ClientRouter />
+
+    <AstroFont
+      config={[
+        {
+          src: [],
+          name: 'DM Sans',
+          googleFontsURL:
+            'https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap',
+          preload: true,
+          display: 'swap',
+          selector: 'h1, h2, h3, h4, .dm-sans',
+          fallback: 'sans-serif',
+        },
+        {
+          src: [],
+          name: 'Work Sans',
+          googleFontsURL:
+            'https://fonts.googleapis.com/css2?family=Work+Sans:wght@300..700&display=swap',
+          preload: true,
+          display: 'swap',
+          selector: 'body',
+          fallback: 'sans-serif',
+        },
+      ]}
+    />
+
+    <script>
+      import type { TransitionBeforeSwapEvent } from 'astro:transitions/client';
+      document.addEventListener('astro:before-swap', e =>
+        [
+          ...(e as TransitionBeforeSwapEvent).newDocument.head.querySelectorAll(
+            'link[as="font"]'
+          ),
+        ].forEach(link => link.remove())
+      );
+    </script>
+  </head>
+
+  <body id="top" class="flex min-h-screen flex-col bg-cream">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"
+    >
+      {s.skipToContent}
+    </a>
+
+    <Navbar lang={lang} />
+
+    <main id="main-content" class="grow" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+  </body>
+</html>

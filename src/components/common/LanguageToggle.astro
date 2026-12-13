@@ -1,0 +1,41 @@
+---
+import { LANGUAGES, localizePath, strings, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  pathname: string;
+  className?: string;
+}
+
+const { lang, pathname, className = '' } = Astro.props;
+const label = strings(lang).nav.languageLabel;
+---
+
+<div
+  class:list={[
+    'inline-flex items-center gap-0.5 rounded-full border border-line bg-white p-0.5 shadow-xs',
+    className,
+  ]}
+  role="group"
+  aria-label={label}
+>
+  {
+    LANGUAGES.map(option => (
+      <a
+        href={localizePath(pathname, option.code)}
+        lang={option.code}
+        hreflang={option.code === 'ms' ? 'ms-MY' : 'en'}
+        aria-current={option.code === lang ? 'true' : undefined}
+        title={option.name}
+        class:list={[
+          'rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide transition-colors sm:px-3',
+          option.code === lang
+            ? 'bg-navy-900 text-white shadow-xs'
+            : 'text-muted hover:bg-cream-deep hover:text-navy-900',
+        ]}
+      >
+        {option.label}
+      </a>
+    ))
+  }
+</div>

@@ -1,0 +1,7 @@
+---
+export const prerender = true;
+import NotFound from '@/components/pages/NotFound.astro';
+import { langFromPath } from '@/i18n';
+---
+
+<NotFound lang={langFromPath(Astro.url.pathname)} />

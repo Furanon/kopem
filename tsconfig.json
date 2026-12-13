@@ -1,0 +1,24 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"],
+  "compilerOptions": {
+    // TypeScript 6 errors on `baseUrl` (TS5101). The path aliases below are
+    // resolved through `paths` either way, so this only silences the check.
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@common/*": ["src/components/common/*"],
+      "@megaMenu/*": ["src/components/common/MegaMenu/*"],
+      "@images/*": ["src/assets/images/*"],
+      "@layout/*": ["src/layout/*"],
+      "@ui/*": ["src/components/ui/*"],
+      "@sections/*": ["src/components/sections/*"],
+      "@styles/*": ["src/assets/styles/*"],
+      "@utils/*": ["src/utils/*"]
+    },
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
+  }
+}

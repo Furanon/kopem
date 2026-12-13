@@ -1,0 +1,155 @@
+---
+import BaseLayout from '@layout/BaseLayout.astro';
+import PageHero from '@common/PageHero.astro';
+import SectionHeading from '@common/SectionHeading.astro';
+import CtaBand from '@common/CtaBand.astro';
+import Button from '@ui/Button.astro';
+import Icon from '@ui/icons/Icon.astro';
+import { kopem } from '@/data/kopem';
+import { localizePath, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = kopem(lang).membership;
+---
+
+<BaseLayout
+  lang={lang}
+  title={lang === 'ms' ? 'Keahlian KOPEM' : 'KOPEM Membership'}
+  description={c.intro}
+>
+  <PageHero eyebrow={c.eyebrow} title={c.title} body={c.intro}>
+    <Button href="#syarat" variant="secondary">
+      {lang === 'ms' ? 'Semak syarat' : 'Check requirements'}
+    </Button>
+    <Button href="#cara-daftar">
+      {lang === 'ms' ? 'Cara daftar' : 'How to join'}
+    </Button>
+  </PageHero>
+
+  <!-- Requirements -->
+  <section id="syarat" class="section-pad scroll-mt-32 bg-cream">
+    <div class="container-site">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <SectionHeading
+            eyebrow={lang === 'ms' ? 'SIAPA BOLEH MENYERTAI' : 'WHO CAN JOIN'}
+            title={c.requirementsTitle}
+          />
+          <p class="mt-5 text-sm leading-relaxed text-muted">
+            {lang === 'ms'
+              ? 'Keahlian terbuka dan sukarela. Sediakan dokumen diri yang sah semasa pendaftaran.'
+              : 'Membership is open and voluntary. Bring a valid identification document when registering.'}
+          </p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+          {
+            c.requirements.map((requirement, index) => (
+              <div class="flex items-start gap-4 rounded-2xl border border-line bg-white p-5 shadow-sm">
+                <span class="dm-sans flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-sm font-bold text-brand-700">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <p class="pt-1.5 text-sm leading-relaxed text-ink">{requirement}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section id="faedah" class="section-pad scroll-mt-32 bg-white">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow={lang === 'ms' ? 'KELEBIHAN KEANGGOTAAN' : 'MEMBER ADVANTAGES'}
+        title={c.benefitsTitle}
+        align="center"
+      />
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          c.benefits.map((benefit, index) => (
+            <div class="group rounded-2xl border border-line bg-cream p-6 transition-colors hover:border-brand-300 hover:bg-brand-50/60">
+              <span class="flex size-10 items-center justify-center rounded-xl bg-navy-900 text-gold-300 transition-colors group-hover:bg-brand-600">
+                <Icon
+                  name={
+                    (['chartPie', 'portfolio', 'lightbulb', 'world', 'badge', 'email', 'badge'] as const)[index] ?? 'check'
+                  }
+                  class="size-5"
+                />
+              </span>
+              <h3 class="dm-sans mt-5 text-sm font-bold text-navy-900">{benefit.title}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-muted">{benefit.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Fees -->
+  <section id="yuran" class="section-pad scroll-mt-32 bg-cream-deep">
+    <div class="container-site">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-5">
+          <SectionHeading title={c.feesTitle} body={c.feesIntro} />
+        </div>
+        <div class="lg:col-span-7">
+          <div class="overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+            {
+              c.feeRows.map((row, index) => (
+                <div
+                  class:list={[
+                    'flex flex-col gap-1 px-6 py-5 sm:flex-row sm:items-center sm:justify-between',
+                    index !== c.feeRows.length - 1 && 'border-b border-line',
+                  ]}
+                >
+                  <span class="text-sm text-muted">{row.label}</span>
+                  <span class="dm-sans text-base font-bold text-navy-900">{row.value}</span>
+                </div>
+              ))
+            }
+          </div>
+          <div class="mt-5 flex gap-3 rounded-2xl border border-gold-300/60 bg-gold-100/70 p-5">
+            <Icon name="info" class="mt-0.5 size-5 shrink-0 text-gold-600" />
+            <p class="text-xs leading-relaxed text-ink">{c.paymentNote}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section id="cara-daftar" class="section-pad scroll-mt-32 bg-white">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow={lang === 'ms' ? 'PANDUAN PENDAFTARAN' : 'REGISTRATION GUIDE'}
+        title={c.stepsTitle}
+        align="center"
+      />
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {
+          c.steps.map((step, index) => (
+            <div class="relative rounded-2xl bg-navy-900 p-6 text-white">
+              <span class="dm-sans text-3xl leading-none font-bold text-gold-300">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="dm-sans mt-6 text-base font-bold">{step.title}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-white/65">{step.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title={c.closingTitle}
+    body={c.closingBody}
+    href={localizePath('/hubungi', lang)}
+    label={c.closingCta}
+  />
+</BaseLayout>

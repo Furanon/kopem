@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@layout/BaseLayout.astro';
+import PageHero from '@common/PageHero.astro';
+import SectionHeading from '@common/SectionHeading.astro';
+import CtaBand from '@common/CtaBand.astro';
+import Button from '@ui/Button.astro';
+import Icon from '@ui/icons/Icon.astro';
+import plansImage from '@images/kopem/slide-plans.webp';
+import brochureImage from '@images/kopem/brochure-1.webp';
+import presentationImage from '@images/kopem/brochure-2.webp';
+import { kopem } from '@/data/kopem';
+import { localizePath, withBase, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = kopem(lang).services;
+const images = [plansImage, brochureImage, presentationImage];
+---
+
+<BaseLayout
+  lang={lang}
+  title={lang === 'ms' ? 'Perkhidmatan & Perancangan' : 'Services & Plans'}
+  description={c.intro}
+>
+  <PageHero eyebrow={c.eyebrow} title={c.title} body={c.intro}>
+    <Button href={localizePath('/dokumen', lang)} variant="secondary">
+      {lang === 'ms' ? 'Muat turun brosur' : 'Download the brochure'}
+      <Icon name="download" class="size-4" />
+    </Button>
+  </PageHero>
+
+  <section class="section-pad bg-cream">
+    <div class="container-site space-y-8">
+      {
+        c.plans.map((plan, index) => (
+          <div
+            id={plan.id}
+            class:list={[
+              'scroll-mt-32 overflow-hidden rounded-3xl border border-line bg-white shadow-sm',
+              index % 2 === 1 && 'lg:flex-row-reverse',
+            ]}
+          >
+            <div class="grid lg:grid-cols-2">
+              <div class="flex items-center justify-center bg-cream-deep p-8 lg:p-12">
+                <div class="w-full max-w-md overflow-hidden rounded-2xl border border-line bg-white shadow-md">
+                  <Image
+                    src={images[index]!}
+                    alt={plan.title}
+                    width={560}
+                    class="aspect-4/3 w-full object-contain p-3"
+                  />
+                </div>
+              </div>
+              <div class="p-8 md:p-12">
+                <span class="eyebrow">{plan.term}</span>
+                <h2 class="dm-sans mt-3 text-2xl leading-snug font-bold text-navy-900 md:text-3xl">
+                  {plan.title}
+                </h2>
+                <p class="mt-4 text-sm leading-relaxed text-muted">{plan.intro}</p>
+                <ul class="mt-7 space-y-3">
+                  {plan.items.map(item => (
+                    <li class="flex gap-3 text-sm leading-relaxed text-ink">
+                      <Icon name="checkCircle" class="mt-0.5 size-5 shrink-0 text-brand-600" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+
+      <div class="flex gap-3 rounded-2xl border border-gold-300 bg-gold-100 p-5">
+        <Icon name="info" class="mt-0.5 size-5 shrink-0 text-gold-600" />
+        <p class="text-sm leading-relaxed text-ink">{c.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-white">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow={lang === 'ms' ? 'DOKUMEN RUJUKAN' : 'REFERENCE DOCUMENTS'}
+        title={lang === 'ms' ? 'Ketahui lebih lanjut tentang KOPEM' : 'Learn more about KOPEM'}
+        body={lang === 'ms'
+          ? 'Brosur dan pembentangan KOPEM mengandungi maklumat lengkap mengenai koperasi.'
+          : 'The KOPEM brochure and presentation contain full details about the cooperative.'}
+        align="center"
+      />
+      <div class="mx-auto mt-10 flex max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
+        <Button href={withBase('/brochure-kopem.pdf')} variant="secondary" target="_blank">
+          <Icon name="download" class="size-4" />
+          {lang === 'ms' ? 'Brosur KOPEM' : 'KOPEM Brochure'}
+        </Button>
+        <Button href={withBase('/pembentangan-kopem.pdf')} variant="secondary" target="_blank">
+          <Icon name="download" class="size-4" />
+          {lang === 'ms' ? 'Pembentangan KOPEM' : 'KOPEM Presentation'}
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title={kopem(lang).home.ctaTitle}
+    body={kopem(lang).home.ctaBody}
+    href={localizePath('/keahlian#cara-daftar', lang)}
+    label={kopem(lang).home.ctaButton}
+  />
+</BaseLayout>

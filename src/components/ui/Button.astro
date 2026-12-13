@@ -1,0 +1,51 @@
+---
+import { twMerge } from 'tailwind-merge';
+
+export interface Props {
+  type?: 'button' | 'submit' | 'reset';
+  href?: string;
+  rel?: string;
+  target?: '_self' | '_blank' | '_parent' | '_top';
+  variant?: 'primary' | 'secondary' | 'tertiary';
+  className?: string;
+  id?: string;
+}
+
+const {
+  type,
+  href,
+  rel,
+  target,
+  variant = 'primary',
+  className,
+  id,
+} = Astro.props;
+
+const variants = {
+  primary:
+    'border border-transparent bg-brand-600 text-white shadow-sm hover:bg-navy-900 focus-visible:outline-offset-2',
+  secondary:
+    'border-2 border-navy-900 bg-transparent text-navy-900 hover:border-brand-600 hover:bg-brand-600 hover:text-white',
+  tertiary: 'border border-gold-300 bg-gold-100 text-navy-900 hover:bg-gold-200',
+};
+
+const classes = twMerge(
+  `inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-center text-sm font-semibold transition-colors duration-300 focus:outline-hidden ${variants[variant]} ${className ?? ''}`
+);
+---
+
+{href ? (
+  <a
+    id={id}
+    href={href}
+    rel={rel ?? undefined}
+    target={target ?? undefined}
+    class={classes}
+  >
+    <slot />
+  </a>
+) : (
+  <button id={id} type={type ?? 'button'} class={classes}>
+    <slot />
+  </button>
+)}

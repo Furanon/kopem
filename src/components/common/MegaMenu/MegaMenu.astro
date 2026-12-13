@@ -1,0 +1,115 @@
+---
+/**
+ * One navbar dropdown, rendered from a `Menu` in `src/navigation.ts`.
+ * `list` menus show icon + title + description; `cards` menus show KOPEM
+ * imagery. The Preline runtime handles hover on desktop and tap on mobile.
+ */
+import { Image } from 'astro:assets';
+import Icon from '@ui/icons/Icon.astro';
+import type { Lang } from '@/i18n';
+import type { Menu } from '@/navigation';
+
+interface Props {
+  menu: Menu;
+  lang: Lang;
+}
+
+const { menu, lang } = Astro.props;
+const buttonId = `mega-menu-${menu.id}`;
+const isActive =
+  menu.pathPrefix !== undefined &&
+  Astro.url.pathname.replace(/^\/en(?=\/|$)/, '').startsWith(menu.pathPrefix);
+---
+
+<div class="hs-dropdown [--adaptive:none] [--is-collapse:true] [--strategy:static] xl:[--is-collapse:false] xl:[--strategy:absolute] xl:[--trigger:hover]">
+  <button
+    id={buttonId}
+    type="button"
+    class:list={[
+      'hs-dropdown-toggle flex w-full items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-navy-900 hover:bg-cream-deep focus:bg-cream-deep focus:outline-hidden xl:text-[13px]',
+      isActive && 'text-brand-600',
+    ]}
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-label={`${menu.label} — ${lang === 'ms' ? 'Bahasa Melayu' : 'English'}`}
+  >
+    {menu.label}
+    <Icon name="arrowDownRight" class="size-3.5 text-muted" />
+  </button>
+
+  <div
+    class="hs-dropdown-menu hs-dropdown-open:opacity-100 relative start-0 top-full z-50 mt-2 hidden w-full max-w-(--breakpoint-md) min-w-60 opacity-0 transition-[opacity,margin] duration-150 before:absolute before:start-0 before:-top-5 before:h-5 before:w-full xl:left-1/2 xl:-translate-x-1/2 xl:duration-300"
+    role="menu"
+    aria-orientation="vertical"
+    aria-labelledby={buttonId}
+  >
+    <div
+      class="overflow-hidden rounded-2xl border border-line bg-white px-4 py-5 shadow-xl shadow-navy-950/10 xl:mx-4 xl:px-8 xl:py-8"
+    >
+      {menu.description && (
+        <p class="mb-5 text-sm text-muted">{menu.description}</p>
+      )}
+
+      {menu.layout === 'cards' ? (
+        <div class="grid grid-cols-1 gap-3 py-1 sm:grid-cols-2 xl:grid-cols-4">
+          {menu.sections.flatMap(section =>
+            section.items.map(item => (
+              <a
+                class="group flex h-full flex-col rounded-xl p-2 transition hover:bg-cream focus:bg-cream focus:outline-hidden"
+                href={item.href}
+              >
+                <div class="flex aspect-4/3 items-center justify-center overflow-hidden rounded-lg bg-cream-deep">
+                  <Image
+                    class="size-full object-contain p-1 transition-transform duration-500 ease-in-out group-hover:scale-105 group-focus:scale-105"
+                    src={item.image}
+                    alt={item.title}
+                    width={400}
+                  />
+                </div>
+                <div class="mt-3 flex flex-1 flex-col px-1 pb-1">
+                  <h3 class="text-sm font-semibold text-navy-900">
+                    {item.title}
+                  </h3>
+                  <p class="mt-1 text-xs leading-relaxed text-muted">
+                    {item.description}
+                  </p>
+                </div>
+              </a>
+            ))
+          )}
+        </div>
+      ) : (
+        <div class="grid gap-x-6 gap-y-2 py-1 md:grid-cols-2">
+          {menu.sections.map(section => (
+            <div class="flex flex-col">
+              {section.title && (
+                <p class="eyebrow mb-2 mt-1">{section.title}</p>
+              )}
+
+              {section.items.map(item => (
+                <a
+                  class="group flex gap-x-3 rounded-lg p-3 hover:bg-cream focus:bg-cream focus:outline-hidden"
+                  href={item.href}
+                >
+                  <span
+                    class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-600 group-hover:text-white"
+                  >
+                    <Icon name={item.icon} class="size-4" />
+                  </span>
+                  <span class="grow">
+                    <span class="block text-sm font-semibold text-navy-900">
+                      {item.title}
+                    </span>
+                    <span class="mt-0.5 block text-xs leading-relaxed text-muted">
+                      {item.description}
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</div>

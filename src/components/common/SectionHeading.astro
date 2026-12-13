@@ -1,0 +1,48 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  body?: string;
+  align?: 'left' | 'center';
+  light?: boolean;
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  body,
+  align = 'left',
+  light = false,
+  class: className = '',
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl',
+    className,
+  ]}
+>
+  {eyebrow && (
+    <p class:list={['eyebrow mb-3', light && 'text-gold-300']}>{eyebrow}</p>
+  )}
+  <h2
+    class:list={[
+      'dm-sans text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-[2.7rem]',
+      light ? 'text-white' : 'text-navy-900',
+    ]}
+  >
+    {title}
+  </h2>
+  {body && (
+    <p
+      class:list={[
+        'mt-5 text-base leading-relaxed sm:text-lg',
+        light ? 'text-white/70' : 'text-muted',
+      ]}
+    >
+      {body}
+    </p>
+  )}
+</div>

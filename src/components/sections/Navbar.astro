@@ -1,0 +1,155 @@
+---
+/**
+ * The KOPEM navbar: a floating rounded bar with Preline-powered mega menus,
+ * image cards and an inline Bahasa Melayu / English switcher.
+ */
+import { Image } from 'astro:assets';
+import MegaMenu from '@megaMenu/MegaMenu.astro';
+import Button from '@ui/Button.astro';
+import LanguageToggle from '@common/LanguageToggle.astro';
+import logo from '@images/kopem/logo.webp';
+import { getMenus, getNavLinks } from '@/navigation';
+import { langFromPath, localizePath, strings, type Lang } from '@/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang = Astro.props.lang ?? langFromPath(Astro.url.pathname);
+const currentPath = Astro.url.pathname;
+const s = strings(lang);
+const menus = getMenus(lang);
+const links = getNavLinks(lang);
+---
+
+<header
+  class="fixed start-1/2 top-4 z-50 mx-auto w-[calc(100%-1.5rem)] max-w-6xl -translate-x-1/2 transform rounded-2xl border border-line/80 bg-white/95 p-2 shadow-lg shadow-navy-950/5 backdrop-blur-md xl:top-5 xl:max-w-7xl xl:p-3"
+>
+  <nav
+    class="relative mx-auto w-full px-2 py-1 sm:px-4 xl:flex xl:items-center xl:justify-between xl:gap-2"
+    aria-label={lang === 'ms' ? 'Navigasi utama' : 'Main navigation'}
+  >
+    <div class="flex items-center justify-between gap-2">
+      <a
+        href={localizePath('/', lang)}
+        class="group flex items-center gap-2.5 focus:outline-hidden"
+        aria-label={lang === 'ms' ? 'KOPEM — Laman utama' : 'KOPEM — Home'}
+      >
+        <span
+          class="flex size-10 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-line sm:size-11"
+        >
+          <Image src={logo} alt="KOPEM" width={44} class="size-full object-contain" />
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="dm-sans text-xl font-bold tracking-tight text-navy-900">
+            KOPEM
+          </span>
+          <span class="mt-0.5 hidden text-[9px] font-medium tracking-[0.12em] text-muted uppercase sm:block">
+            {lang === 'ms' ? 'Koperasi Pemandu E-Hailing' : 'E-Hailing Drivers Cooperative'}
+          </span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2 xl:hidden">
+        <LanguageToggle lang={lang} pathname={currentPath} />
+        <button
+          type="button"
+          class="hs-collapse-toggle relative flex size-9 items-center justify-center rounded-lg border border-line text-navy-900 hover:bg-cream-deep focus:bg-cream-deep focus:outline-hidden"
+          id="hs-header-base-collapse"
+          aria-expanded="false"
+          aria-controls="hs-header-base"
+          aria-label={s.nav.toggleLabel}
+          data-hs-collapse="#hs-header-base"
+        >
+          <svg
+            class="hs-collapse-open:hidden size-4"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <line x1="3" x2="21" y1="6" y2="6"></line>
+            <line x1="3" x2="21" y1="12" y2="12"></line>
+            <line x1="3" x2="21" y1="18" y2="18"></line>
+          </svg>
+          <svg
+            class="hs-collapse-open:block hidden size-4 shrink-0"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="hs-header-base"
+      class="hs-collapse hidden grow basis-full overflow-hidden transition-all duration-300 xl:ml-4 xl:block xl:overflow-visible"
+      aria-labelledby="hs-header-base-collapse"
+    >
+      <div class="max-h-[75vh] overflow-hidden overflow-y-auto xl:max-h-none xl:overflow-visible [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-line [&::-webkit-scrollbar-track]:bg-cream">
+        <div class="flex flex-col gap-1 py-3 xl:flex-row xl:items-center xl:gap-0.5 xl:py-0">
+          <div class="grow">
+            <div class="flex flex-col gap-0.5 xl:flex-row xl:items-center xl:justify-center">
+              <a
+                href={localizePath('/', lang)}
+                class:list={[
+                  'flex items-center rounded-lg px-3 py-2 text-sm font-medium text-navy-900 hover:bg-cream-deep focus:bg-cream-deep focus:outline-hidden',
+                  currentPath === localizePath('/', lang) && 'text-brand-600',
+                ]}
+                aria-current={currentPath === localizePath('/', lang)
+                  ? 'page'
+                  : undefined}
+              >
+                {s.nav.home}
+              </a>
+
+              {menus.map(menu => <MegaMenu menu={menu} lang={lang} />)}
+
+              {links.map(link => (
+                <a
+                  href={link.href}
+                  class:list={[
+                    'flex items-center rounded-lg px-3 py-2 text-sm font-medium text-navy-900 hover:bg-cream-deep focus:bg-cream-deep focus:outline-hidden',
+                    currentPath === link.href && 'text-brand-600',
+                  ]}
+                  aria-current={currentPath === link.href ? 'page' : undefined}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center gap-2 border-t border-line pt-4 xl:mt-0 xl:ms-3 xl:border-0 xl:pt-0">
+            <div class="hidden xl:block">
+              <LanguageToggle lang={lang} pathname={currentPath} />
+            </div>
+            <Button
+              href={localizePath('/keahlian#cara-daftar', lang)}
+              variant="primary"
+              className="w-full py-2! text-xs xl:w-auto"
+            >
+              {s.nav.cta}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  document.addEventListener('astro:page-load', async () => {
+    const { HSStaticMethods } = await import('preline');
+    HSStaticMethods.autoInit();
+  });
+</script>

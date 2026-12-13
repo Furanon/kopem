@@ -1,0 +1,34 @@
+---
+export const prerender = true;
+import About from '@/components/pages/About.astro';
+import Membership from '@/components/pages/Membership.astro';
+import Services from '@/components/pages/Services.astro';
+import Faq from '@/components/pages/Faq.astro';
+import Contact from '@/components/pages/Contact.astro';
+import Documents from '@/components/pages/Documents.astro';
+
+export function getStaticPaths() {
+  return [
+    'tentang',
+    'keahlian',
+    'perkhidmatan',
+    'soalan-lazim',
+    'hubungi',
+    'dokumen',
+  ].map(slug => ({ params: { slug } }));
+}
+
+const pages = {
+  tentang: About,
+  keahlian: Membership,
+  perkhidmatan: Services,
+  'soalan-lazim': Faq,
+  hubungi: Contact,
+  dokumen: Documents,
+} as const;
+
+const { slug } = Astro.params;
+const Component = pages[slug as keyof typeof pages];
+---
+
+{Component && <Component lang="ms" />}

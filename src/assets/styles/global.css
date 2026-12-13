@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+
+/* Preline UI powers the accessible mega-menu dropdowns in the navbar. */
+@source '../../../node_modules/preline/dist/*.js';
+@import '../../../node_modules/preline/variants.css';
+
+/* Plugins */
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-black: #000;
+  --color-white: #fff;
+
+  /* KOPEM brand palette, taken from the cooperative's logo. */
+  --color-cream: #fcfaf5;
+  --color-cream-deep: #f5f0e6;
+  --color-ink: #16203a;
+  --color-muted: #5b6478;
+  --color-line: #e5e0d5;
+
+  --color-navy-950: #071333;
+  --color-navy-900: #0c1b40;
+  --color-navy-800: #132653;
+  --color-navy-700: #1c346b;
+
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #dbe3ff;
+  --color-brand-200: #b9c8ff;
+  --color-brand-300: #8ea7fb;
+  --color-brand-400: #5f80f3;
+  --color-brand-500: #3559e0;
+  --color-brand-600: #2340bd;
+  --color-brand-700: #1d3496;
+  --color-brand-800: #1b2e77;
+
+  --color-red-600: #c8102e;
+  --color-red-700: #a30d25;
+  --color-maroon: #8c1c2b;
+
+  --color-gold-100: #fbf2d8;
+  --color-gold-200: #f3e2a6;
+  --color-gold-300: #e9cb67;
+  --color-gold-400: #d9b23b;
+  --color-gold-500: #c99b16;
+  --color-gold-600: #a87c0d;
+
+  --color-slate-50: oklch(0.984 0.003 247.858);
+  --color-slate-100: oklch(0.968 0.007 247.896);
+  --color-slate-200: oklch(0.929 0.013 255.508);
+  --color-slate-300: oklch(0.869 0.022 252.894);
+  --color-slate-400: oklch(0.704 0.04 256.788);
+  --color-slate-500: oklch(0.554 0.046 257.417);
+  --color-slate-600: oklch(0.446 0.043 257.281);
+  --color-slate-700: oklch(0.372 0.044 257.287);
+  --color-slate-800: oklch(0.279 0.041 260.031);
+  --color-slate-900: oklch(0.208 0.042 265.755);
+  --color-slate-950: oklch(0.129 0.042 264.695);
+}
+
+@theme inline {
+  --font-dm-sans: 'DM Sans', sans-serif;
+  --font-work-sans: 'Work Sans', sans-serif;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-line, currentColor);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-work-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .dm-sans {
+    @apply font-dm-sans;
+  }
+
+  ::selection {
+    @apply bg-gold-300 text-navy-950;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-site {
+  @apply mx-auto w-full max-w-[85rem] px-4 sm:px-6 lg:px-8;
+}
+
+@utility section-pad {
+  @apply py-16 md:py-24;
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.22em] text-brand-600 uppercase;
+}
+
+@utility card {
+  @apply relative flex h-full flex-col rounded-2xl border border-line bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md md:p-8;
+}
+
+@utility brand-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-brand-700) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-brand-700) 10%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}

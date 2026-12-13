@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@layout/BaseLayout.astro';
+import PageHero from '@common/PageHero.astro';
+import SectionHeading from '@common/SectionHeading.astro';
+import CtaBand from '@common/CtaBand.astro';
+import Button from '@ui/Button.astro';
+import Icon from '@ui/icons/Icon.astro';
+import certificate from '@images/kopem/sijil.webp';
+import { kopem } from '@/data/kopem';
+import { localizePath, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = kopem(lang).documents;
+---
+
+<BaseLayout
+  lang={lang}
+  title={lang === 'ms' ? 'Dokumen & Sijil' : 'Documents & Certificate'}
+  description={c.intro}
+>
+  <PageHero eyebrow={c.eyebrow} title={c.title} body={c.intro} />
+
+  <section class="section-pad bg-cream">
+    <div class="container-site">
+      <div class="grid gap-4 md:grid-cols-3">
+        {
+          c.items.map(item => (
+            <div class="card">
+              <div class="flex items-center justify-between">
+                <span class="flex size-11 items-center justify-center rounded-xl bg-navy-900 text-gold-300">
+                  <Icon name="documentChartBar" class="size-5" />
+                </span>
+                <span class="rounded-full bg-brand-50 px-3 py-1 text-[10px] font-bold tracking-wide text-brand-700 uppercase">
+                  {item.kind}
+                </span>
+              </div>
+              <h3 class="dm-sans mt-6 text-lg font-bold text-navy-900">{item.title}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{item.description}</p>
+              <div class="mt-6">
+                <Button
+                  href={item.href.startsWith('/') ? localizePath(item.href, lang) : item.href}
+                  variant="secondary"
+                  target={item.href.endsWith('.pdf') ? '_blank' : undefined}
+                  className="w-full px-4 py-2 text-xs"
+                >
+                  {item.href.endsWith('.pdf')
+                    ? lang === 'ms'
+                      ? 'Muat turun PDF'
+                      : 'Download PDF'
+                    : lang === 'ms'
+                      ? 'Lihat sijil'
+                      : 'View certificate'}
+                  <Icon name="download" class="size-4" />
+                </Button>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="sijil" class="section-pad scroll-mt-32 bg-white">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow={lang === 'ms' ? 'DOKUMEN RASMI' : 'OFFICIAL DOCUMENT'}
+        title={c.certificateTitle}
+        body={c.certificateBody}
+        align="center"
+      />
+      <div class="mx-auto mt-10 max-w-2xl">
+        <div class="rounded-3xl border border-line bg-cream p-4 shadow-lg sm:p-8">
+          <Image
+            src={certificate}
+            alt={c.certificateTitle}
+            class="mx-auto w-full rounded-xl border border-line bg-white shadow-sm"
+            width={800}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title={kopem(lang).home.ctaTitle}
+    body={kopem(lang).home.ctaBody}
+    href={localizePath('/keahlian#cara-daftar', lang)}
+    label={kopem(lang).home.ctaButton}
+  />
+</BaseLayout>

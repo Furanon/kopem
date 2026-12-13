@@ -1,0 +1,203 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@layout/BaseLayout.astro';
+import PageHero from '@common/PageHero.astro';
+import SectionHeading from '@common/SectionHeading.astro';
+import CtaBand from '@common/CtaBand.astro';
+import Button from '@ui/Button.astro';
+import Icon from '@ui/icons/Icon.astro';
+import sijil from '@images/kopem/sijil.webp';
+import { kopem } from '@/data/kopem';
+import { localizePath, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = kopem(lang).about;
+---
+
+<BaseLayout
+  lang={lang}
+  title={lang === 'ms' ? 'Tentang KOPEM' : 'About KOPEM'}
+  description={c.intro}
+>
+  <PageHero eyebrow={c.eyebrow} title={c.title} body={c.intro}>
+    <Button href="#sejarah" variant="secondary">
+      {lang === 'ms' ? 'Lihat sejarah' : 'Explore our history'}
+    </Button>
+    <Button href={localizePath('/keahlian', lang)} className="px-6">
+      {lang === 'ms' ? 'Jadi anggota' : 'Become a member'}
+    </Button>
+  </PageHero>
+
+  <!-- Timeline -->
+  <section id="sejarah" class="section-pad scroll-mt-32 bg-cream">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow={lang === 'ms' ? 'SEJARAH KAMI' : 'OUR STORY'}
+        title={c.historyTitle}
+        body={c.historyIntro}
+      />
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+        {
+          c.timeline.map((event, index) => (
+            <div class="relative rounded-2xl border border-line bg-white p-6 shadow-sm">
+              <div class="mb-5 flex items-center gap-3">
+                <span
+                  class="dm-sans flex size-9 items-center justify-center rounded-lg bg-brand-50 text-xs font-bold text-brand-700"
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="dm-sans text-xl font-bold text-navy-900">{event.year}</span>
+              </div>
+              <h3 class="dm-sans text-sm font-bold text-navy-900">{event.title}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-muted">{event.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & mission -->
+  <section id="visi-misi" class="section-pad relative scroll-mt-32 overflow-hidden bg-navy-950">
+    <div class="brand-grid pointer-events-none absolute inset-0 opacity-30"></div>
+    <div class="container-site relative">
+      <div class="grid gap-10 lg:grid-cols-2">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-8 md:p-10">
+          <p class="eyebrow mb-4 text-gold-300">{lang === 'ms' ? 'VISI' : 'VISION'}</p>
+          <h2 class="dm-sans text-2xl leading-snug font-bold text-white md:text-3xl">
+            {c.vision}
+          </h2>
+        </div>
+        <div>
+          <p class="eyebrow mb-4 text-gold-300">{lang === 'ms' ? 'MISI' : 'MISSION'}</p>
+          <h2 class="dm-sans text-3xl font-bold text-white">
+            {c.missionTitle}
+          </h2>
+          <ul class="mt-6 space-y-4">
+            {
+              c.mission.map(mission => (
+                <li class="flex gap-3 text-sm leading-relaxed text-white/70">
+                  <Icon name="checkCircle" class="mt-0.5 size-5 shrink-0 text-gold-300" />
+                  <span>{mission}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objectives -->
+  <section id="objektif" class="section-pad scroll-mt-32 bg-white">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow={lang === 'ms' ? 'MATLAMAT KAMI' : 'WHAT WE STAND FOR'}
+        title={c.objectivesTitle}
+      />
+      <div class="mt-10 grid gap-4 md:grid-cols-2">
+        {
+          c.objectives.map((objective, index) => (
+            <div class="flex gap-4 rounded-2xl border border-line bg-cream p-6">
+              <span class="dm-sans text-2xl leading-none font-bold text-gold-500">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <p class="text-sm leading-relaxed text-ink">{objective}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section id="prinsip" class="section-pad scroll-mt-32 bg-cream">
+    <div class="container-site">
+      <SectionHeading title={c.principlesTitle} />
+      <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          c.principles.map(principle => (
+            <div class="rounded-xl border border-line bg-white p-5">
+              <Icon name="check" class="size-5 text-brand-600" />
+              <h3 class="dm-sans mt-3 text-sm font-bold text-navy-900">
+                {principle.title}
+              </h3>
+              <p class="mt-1 text-xs leading-relaxed text-muted">
+                {principle.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Management -->
+  <section id="pengurusan" class="section-pad scroll-mt-32 bg-white">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow={lang === 'ms' ? 'TADBIR URUS' : 'GOVERNANCE'}
+        title={c.managementTitle}
+        body={c.managementIntro}
+      />
+
+      <div class="mt-12 grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <h3 class="dm-sans text-lg font-bold text-navy-900">
+            {lang === 'ms' ? 'Ahli Lembaga Koperasi' : 'Cooperative Board Members'}
+          </h3>
+          <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {
+              c.board.map((person, index) => (
+                <div class="flex items-center gap-3 rounded-xl border border-line bg-cream px-4 py-3">
+                  <span class="dm-sans flex size-8 shrink-0 items-center justify-center rounded-full bg-navy-900 text-[11px] font-bold text-gold-300">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="text-xs leading-snug font-medium text-ink">{person.name}</span>
+                </div>
+              ))
+            }
+          </div>
+
+          <h3 class="dm-sans mt-10 text-lg font-bold text-navy-900">
+            {lang === 'ms' ? 'Jawatankuasa Audit Dalaman' : 'Internal Audit Committee'}
+          </h3>
+          <div class="mt-5 grid gap-3 sm:grid-cols-3">
+            {
+              c.audit.map(person => (
+                <div class="rounded-xl border border-line bg-cream px-4 py-3 text-xs font-medium text-ink">
+                  {person.name}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div class="relative mx-auto max-w-xs">
+            <div class="absolute inset-0 translate-x-2 translate-y-2 rounded-2xl bg-brand-100"></div>
+            <Image
+              src={sijil}
+              alt={c.certificateCaption}
+              class="relative w-full rounded-2xl border border-line shadow-md"
+              width={360}
+            />
+          </div>
+          <p class="mt-4 text-center text-xs text-muted">{c.certificateCaption}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title={kopem(lang).home.ctaTitle}
+    body={kopem(lang).home.ctaBody}
+    href={localizePath('/keahlian#cara-daftar', lang)}
+    label={kopem(lang).home.ctaButton}
+  />
+</BaseLayout>
