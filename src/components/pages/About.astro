@@ -8,7 +8,7 @@ import Button from '@ui/Button.astro';
 import Icon from '@ui/icons/Icon.astro';
 import sijil from '@images/kopem/sijil.webp';
 import { kopem } from '@/data/kopem';
-import { localizePath, type Lang } from '@/i18n';
+import { localizePath, type Lang, pick } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -20,15 +20,15 @@ const c = kopem(lang).about;
 
 <BaseLayout
   lang={lang}
-  title={lang === 'ms' ? 'Tentang KOPEM' : 'About KOPEM'}
+  title={pick(lang, 'Tentang KOPEM', 'About KOPEM', '关于 KOPEM')}
   description={c.intro}
 >
   <PageHero eyebrow={c.eyebrow} title={c.title} body={c.intro}>
     <Button href="#sejarah" variant="secondary">
-      {lang === 'ms' ? 'Lihat sejarah' : 'Explore our history'}
+      {pick(lang, 'Lihat sejarah', 'Explore our history', '浏览我们的历史')}
     </Button>
     <Button href={localizePath('/keahlian', lang)} className="px-6">
-      {lang === 'ms' ? 'Jadi anggota' : 'Become a member'}
+      {pick(lang, 'Jadi anggota', 'Become a member', '成为会员')}
     </Button>
   </PageHero>
 
@@ -36,7 +36,7 @@ const c = kopem(lang).about;
   <section id="sejarah" class="section-pad scroll-mt-32 bg-cream">
     <div class="container-site">
       <SectionHeading
-        eyebrow={lang === 'ms' ? 'SEJARAH KAMI' : 'OUR STORY'}
+        eyebrow={pick(lang, 'SEJARAH KAMI', 'OUR STORY', '我们的故事')}
         title={c.historyTitle}
         body={c.historyIntro}
       />
@@ -68,13 +68,13 @@ const c = kopem(lang).about;
     <div class="container-site relative">
       <div class="grid gap-10 lg:grid-cols-2">
         <div class="rounded-3xl border border-white/10 bg-white/5 p-8 md:p-10">
-          <p class="eyebrow mb-4 text-gold-300">{lang === 'ms' ? 'VISI' : 'VISION'}</p>
+          <p class="eyebrow mb-4 text-gold-300">{pick(lang, 'VISI', 'VISION', '愿景')}</p>
           <h2 class="dm-sans text-2xl leading-snug font-bold text-white md:text-3xl">
             {c.vision}
           </h2>
         </div>
         <div>
-          <p class="eyebrow mb-4 text-gold-300">{lang === 'ms' ? 'MISI' : 'MISSION'}</p>
+          <p class="eyebrow mb-4 text-gold-300">{pick(lang, 'MISI', 'MISSION', '使命')}</p>
           <h2 class="dm-sans text-3xl font-bold text-white">
             {c.missionTitle}
           </h2>
@@ -97,7 +97,7 @@ const c = kopem(lang).about;
   <section id="objektif" class="section-pad scroll-mt-32 bg-white">
     <div class="container-site">
       <SectionHeading
-        eyebrow={lang === 'ms' ? 'MATLAMAT KAMI' : 'WHAT WE STAND FOR'}
+        eyebrow={pick(lang, 'MATLAMAT KAMI', 'WHAT WE STAND FOR', '我们的宗旨')}
         title={c.objectivesTitle}
       />
       <div class="mt-10 grid gap-4 md:grid-cols-2">
@@ -141,7 +141,7 @@ const c = kopem(lang).about;
   <section id="pengurusan" class="section-pad scroll-mt-32 bg-white">
     <div class="container-site">
       <SectionHeading
-        eyebrow={lang === 'ms' ? 'TADBIR URUS' : 'GOVERNANCE'}
+        eyebrow={pick(lang, 'TADBIR URUS', 'GOVERNANCE', '治理架构')}
         title={c.managementTitle}
         body={c.managementIntro}
       />
@@ -149,7 +149,7 @@ const c = kopem(lang).about;
       <div class="mt-12 grid gap-10 lg:grid-cols-12">
         <div class="lg:col-span-8">
           <h3 class="dm-sans text-lg font-bold text-navy-900">
-            {lang === 'ms' ? 'Ahli Lembaga Koperasi' : 'Cooperative Board Members'}
+            {pick(lang, 'Ahli Lembaga Koperasi', 'Cooperative Board Members', '合作社理事会成员')}
           </h3>
           <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {
@@ -165,7 +165,7 @@ const c = kopem(lang).about;
           </div>
 
           <h3 class="dm-sans mt-10 text-lg font-bold text-navy-900">
-            {lang === 'ms' ? 'Jawatankuasa Audit Dalaman' : 'Internal Audit Committee'}
+            {pick(lang, 'Jawatankuasa Audit Dalaman', 'Internal Audit Committee', '内部审计委员会')}
           </h3>
           <div class="mt-5 grid gap-3 sm:grid-cols-3">
             {

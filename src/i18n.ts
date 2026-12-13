@@ -2,11 +2,12 @@
  * Language plumbing for the KOPEM site.
  *
  * Bahasa Melayu is the primary language and lives at the root (`/`). English
- * lives under `/en`. Keeping the language in the URL (rather than in a cookie)
- * makes both versions shareable, indexable and safe with client-side routing.
+ * lives under `/en` and Simplified Chinese under `/cn`. Keeping the language in
+ * the URL (rather than in a cookie) makes every version shareable, indexable
+ * and safe with client-side routing.
  */
 
-export type Lang = 'ms' | 'en';
+export type Lang = 'ms' | 'en' | 'zh';
 
 export interface LanguageOption {
   code: Lang;
@@ -15,12 +16,13 @@ export interface LanguageOption {
 }
 
 export const LANGUAGES: readonly LanguageOption[] = [
-  { code: 'ms', label: 'MS', name: 'Bahasa Melayu' },
+  { code: 'ms', label: 'BM', name: 'Bahasa Melayu' },
   { code: 'en', label: 'EN', name: 'English' },
+  { code: 'zh', label: 'CN', name: '中文' },
 ];
 
 function isLang(value: string | undefined): value is Lang {
-  return value === 'ms' || value === 'en';
+  return value === 'ms' || value === 'en' || value === 'zh';
 }
 
 /** Astro's configured base, without a trailing slash (`''` or `/kopem`). */
@@ -44,26 +46,39 @@ export function withBase(path: string): string {
 /** Read the language from the first path segment after the base. */
 export function langFromPath(pathname: string): Lang {
   const first = stripBase(pathname).split('/').filter(Boolean)[0];
+  if (first === 'cn') return 'zh';
   return isLang(first) ? first : 'ms';
 }
 
 /** Strip base and language prefix, returning a site-root-relative path. */
 export function barePath(path: string): string {
   const clean = stripBase(path.startsWith('/') ? path : `/${path}`);
-  return clean.replace(/^\/(ms|en)(?=\/|$)/, '') || '/';
+  return clean.replace(/^\/(ms|en|cn)(?=\/|$)/, '') || '/';
+}
+
+/** The URL prefix for a language (Bahasa Melayu lives at the root). */
+export function langPrefix(lang: Lang): string {
+  if (lang === 'ms') return '';
+  return lang === 'zh' ? '/cn' : '/en';
 }
 
 /** Build the full URL path of `path` in the requested language. */
 export function localizePath(path: string, lang: Lang): string {
   const bare = barePath(path);
-  return withBase(
-    lang === 'ms' ? bare : bare === '/' ? '/en' : `/en${bare}`
-  );
+  const prefix = langPrefix(lang);
+  return withBase(prefix && bare !== '/' ? `${prefix}${bare}` : prefix || bare);
 }
 
-/** The equivalent URL of the current page in the other language. */
+/** The equivalent URL of the current page in the next language. */
 export function alternatePath(pathname: string): string {
-  return localizePath(pathname, langFromPath(pathname) === 'ms' ? 'en' : 'ms');
+  const current = langFromPath(pathname);
+  const next: Lang = current === 'ms' ? 'en' : current === 'en' ? 'zh' : 'ms';
+  return localizePath(pathname, next);
+}
+
+/** Pick a string in the current language; `zh` uses the Simplified Chinese copy. */
+export function pick(lang: Lang, ms: string, en: string, zh: string): string {
+  return lang === 'ms' ? ms : lang === 'zh' ? zh : en;
 }
 
 export interface UiStrings {
@@ -155,6 +170,35 @@ export const ui: Record<Lang, UiStrings> = {
       notFoundBody:
         'Sorry, the page you are looking for does not exist or has moved.',
       notFoundCta: 'Back to home',
+    },
+  },
+  zh: {
+    skipToContent: '跳转到主要内容',
+    nav: {
+      home: '首页',
+      toggleLabel: '展开或收起菜单',
+      openMenu: '打开导航菜单',
+      closeMenu: '关闭导航菜单',
+      cta: '加入 KOPEM',
+      languageLabel: '选择语言',
+    },
+    footer: {
+      about: '关于 KOPEM',
+      links: '快速链接',
+      resources: '资源',
+      contact: '联系我们',
+      copyright: '版权所有',
+      registration: '注册编号',
+      backToTop: '返回顶部',
+    },
+    common: {
+      download: '下载',
+      openDocument: '查看文件',
+      readMore: '了解更多',
+      backHome: '返回首页',
+      notFoundTitle: '页面未找到',
+      notFoundBody: '抱歉，您查找的页面不存在或已被移动。',
+      notFoundCta: '返回首页',
     },
   },
 };

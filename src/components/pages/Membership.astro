@@ -6,7 +6,7 @@ import CtaBand from '@common/CtaBand.astro';
 import Button from '@ui/Button.astro';
 import Icon from '@ui/icons/Icon.astro';
 import { kopem } from '@/data/kopem';
-import { localizePath, type Lang } from '@/i18n';
+import { localizePath, type Lang, pick } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -18,15 +18,15 @@ const c = kopem(lang).membership;
 
 <BaseLayout
   lang={lang}
-  title={lang === 'ms' ? 'Keahlian KOPEM' : 'KOPEM Membership'}
+  title={pick(lang, 'Keahlian KOPEM', 'KOPEM Membership', 'KOPEM 会员')}
   description={c.intro}
 >
   <PageHero eyebrow={c.eyebrow} title={c.title} body={c.intro}>
     <Button href="#syarat" variant="secondary">
-      {lang === 'ms' ? 'Semak syarat' : 'Check requirements'}
+      {pick(lang, 'Semak syarat', 'Check requirements', '查看申请条件')}
     </Button>
     <Button href={localizePath('/daftar', lang)}>
-      {lang === 'ms' ? 'Daftar sekarang' : 'Register now'}
+      {pick(lang, 'Daftar sekarang', 'Register now', '立即注册')}
     </Button>
   </PageHero>
 
@@ -36,13 +36,11 @@ const c = kopem(lang).membership;
       <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-5">
           <SectionHeading
-            eyebrow={lang === 'ms' ? 'SIAPA BOLEH MENYERTAI' : 'WHO CAN JOIN'}
+            eyebrow={pick(lang, 'SIAPA BOLEH MENYERTAI', 'WHO CAN JOIN', '谁可以申请')}
             title={c.requirementsTitle}
           />
           <p class="mt-5 text-sm leading-relaxed text-muted">
-            {lang === 'ms'
-              ? 'Keahlian terbuka dan sukarela. Sediakan dokumen diri yang sah semasa pendaftaran.'
-              : 'Membership is open and voluntary. Bring a valid identification document when registering.'}
+            {pick(lang, 'Keahlian terbuka dan sukarela. Sediakan dokumen diri yang sah semasa pendaftaran.', 'Membership is open and voluntary. Bring a valid identification document when registering.', '会员资格开放且自愿。登记时请携带有效的身份证明文件。')}
           </p>
         </div>
         <div class="grid gap-3 sm:grid-cols-2 lg:col-span-7">
@@ -65,7 +63,7 @@ const c = kopem(lang).membership;
   <section id="faedah" class="section-pad scroll-mt-32 bg-white">
     <div class="container-site">
       <SectionHeading
-        eyebrow={lang === 'ms' ? 'KELEBIHAN KEANGGOTAAN' : 'MEMBER ADVANTAGES'}
+        eyebrow={pick(lang, 'KELEBIHAN KEANGGOTAAN', 'MEMBER ADVANTAGES', '会员福利')}
         title={c.benefitsTitle}
         align="center"
       />
@@ -126,7 +124,7 @@ const c = kopem(lang).membership;
   <section id="cara-daftar" class="section-pad scroll-mt-32 bg-white">
     <div class="container-site">
       <SectionHeading
-        eyebrow={lang === 'ms' ? 'PANDUAN PENDAFTARAN' : 'REGISTRATION GUIDE'}
+        eyebrow={pick(lang, 'PANDUAN PENDAFTARAN', 'REGISTRATION GUIDE', '注册指南')}
         title={c.stepsTitle}
         align="center"
       />

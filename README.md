@@ -1,8 +1,9 @@
 # KOPEM website
 
 Bilingual website for **Koperasi Pemandu-Pemandu E-Hailing Malaysia Berhad (W-6-1225)**.
-Bahasa Melayu is the primary language at the site root; the English version lives
-under `/en`. The language switcher sits in the navigation bar and in the footer.
+Bahasa Melayu is the primary language at the site root. The English version lives
+under `/en` and the Simplified Chinese version under `/cn`. The BM / EN / CN
+language switcher sits in the navigation bar and in the footer.
 
 Published with GitHub Pages at **https://furanon.github.io/kopem/**. `base: '/kopem'`
 in `astro.config.mjs` and the helpers in `src/i18n.ts` keep every internal link,
@@ -27,13 +28,14 @@ Node 22+ is required. `pnpm` is available at `/Users/o/Desktop/W2AW/bin/pnpm`.
 
 | File | Purpose |
 | --- | --- |
-| `src/i18n.ts` | Language detection, URL helpers and shared UI strings |
+| `src/i18n.ts` | Language detection, URL helpers, BM/EN/CN toggle and shared strings |
 | `src/data/kopem.ts` | All editorial copy in both languages (source: KOPEM brochure, slides and certificate) |
 | `src/navigation.ts` | Mega menus, footer link columns and menu card images |
 | `src/components/pages/` | One component per page; each receives `lang="ms"` or `lang="en"` |
 | `src/components/pages/Register.astro` | Minimal registration form; `WHATSAPP_NUMBER` sets the message recipient |
 | `src/pages/index.astro`, `src/pages/[...slug].astro` | Bahasa Melayu routes |
 | `src/pages/en/` | The same routes in English |
+| `src/pages/cn/` | The same routes in Simplified Chinese |
 | `src/components/sections/Navbar.astro` | Floating navigation with Preline mega menus and language toggle |
 | `src/assets/images/kopem/` | Logo, certificate and images rendered from KOPEM PDFs |
 | `public/` | Brochure/PDF downloads, icons, social sharing image |

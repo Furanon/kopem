@@ -3,11 +3,16 @@
 **Bahasa version**: The site at `/`, in Bahasa Melayu. It is the default and the
 `x-default` locale for search engines.
 
-**English version**: The same pages under `/en`. Each page is generated from the
-same component with `lang="en"`, so the two versions cannot drift structurally.
+**English version**: The same pages under `/en`, generated from the same
+components with `lang="en"`.
 
-**Language toggle**: The MS/EN control in the navbar and footer. It rewrites the
-current path with `localizePath()`, preserving anchors such as `#sejarah`.
+**Chinese version**: The same pages under `/cn`, in Simplified Chinese, with
+`lang="zh"` internally and `zh-Hans` in HTML metadata.
+
+**Language toggle**: The BM / EN / CN control in the navbar and footer. It
+rewrites the current path with `localizePath()`, preserving anchors such as
+`#sejarah`. The internal language codes are `ms`, `en` and `zh`; the Chinese URL
+segment is `cn`.
 
 **Mega menu**: A Preline-powered navbar dropdown built from `src/navigation.ts`.
 Menus may be `list` (icon + text) or `cards` (image + text). Card images come from

@@ -4,7 +4,7 @@ import PageHero from '@common/PageHero.astro';
 import CtaBand from '@common/CtaBand.astro';
 import Button from '@ui/Button.astro';
 import { kopem } from '@/data/kopem';
-import { localizePath, type Lang } from '@/i18n';
+import { localizePath, type Lang, pick } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -16,7 +16,7 @@ const c = kopem(lang).faq;
 
 <BaseLayout
   lang={lang}
-  title={lang === 'ms' ? 'Soalan Lazim' : 'Frequently Asked Questions'}
+  title={pick(lang, 'Soalan Lazim', 'Frequently Asked Questions', '常见问题')}
   description={c.intro}
 >
   <PageHero eyebrow={c.eyebrow} title={c.title} body={c.intro} />

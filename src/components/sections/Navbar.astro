@@ -9,7 +9,7 @@ import Button from '@ui/Button.astro';
 import LanguageToggle from '@common/LanguageToggle.astro';
 import logo from '@images/kopem/logo.webp';
 import { getMenus, getNavLinks } from '@/navigation';
-import { langFromPath, localizePath, strings, type Lang } from '@/i18n';
+import { langFromPath, localizePath, strings, type Lang, pick } from '@/i18n';
 
 interface Props {
   lang?: Lang;
@@ -27,13 +27,13 @@ const links = getNavLinks(lang);
 >
   <nav
     class="relative mx-auto w-full px-2 py-1 sm:px-4 xl:flex xl:items-center xl:justify-between xl:gap-2"
-    aria-label={lang === 'ms' ? 'Navigasi utama' : 'Main navigation'}
+    aria-label={pick(lang, 'Navigasi utama', 'Main navigation', '主导航')}
   >
     <div class="flex items-center justify-between gap-2">
       <a
         href={localizePath('/', lang)}
         class="group flex items-center gap-2.5 focus:outline-hidden"
-        aria-label={lang === 'ms' ? 'KOPEM — Laman utama' : 'KOPEM — Home'}
+        aria-label={pick(lang, 'KOPEM — Laman utama', 'KOPEM — Home', 'KOPEM — 首页')}
       >
         <span
           class="flex size-10 items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-line sm:size-11"
@@ -45,7 +45,7 @@ const links = getNavLinks(lang);
             KOPEM
           </span>
           <span class="mt-0.5 hidden text-[9px] font-medium tracking-[0.12em] text-muted uppercase sm:block">
-            {lang === 'ms' ? 'Koperasi Pemandu E-Hailing' : 'E-Hailing Drivers Cooperative'}
+            {pick(lang, 'Koperasi Pemandu E-Hailing', 'E-Hailing Drivers Cooperative', '电召车司机合作社')}
           </span>
         </span>
       </a>

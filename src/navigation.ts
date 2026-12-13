@@ -68,10 +68,11 @@ interface MenuDefinition {
 const definitions: readonly MenuDefinition[] = [
   {
     id: 'tentang',
-    label: { ms: 'Tentang KOPEM', en: 'About KOPEM' },
+    label: { ms: 'Tentang KOPEM', en: 'About KOPEM', zh: '关于 KOPEM' },
     description: {
       ms: 'Koperasi pemandu e-hailing Malaysia sejak 2019',
       en: "Malaysia's e-hailing drivers' cooperative since 2019",
+      zh: '马来西亚电召车司机合作社，自 2019 年起',
     },
     pathPrefix: '/tentang',
     layout: 'list',
@@ -160,14 +161,57 @@ const definitions: readonly MenuDefinition[] = [
           ],
         },
       ],
+      zh: [
+        {
+          title: '关于我们',
+          items: [
+            {
+              icon: 'blankDocument',
+              title: 'KOPEM 历史',
+              description: '从共同理念到正式证书的历程。',
+              href: '/tentang#sejarah',
+            },
+            {
+              icon: 'lightbulb',
+              title: '愿景与使命',
+              description: '我们的方向与对会员的承诺。',
+              href: '/tentang#visi-misi',
+            },
+            {
+              icon: 'badge',
+              title: 'KOPEM 宗旨',
+              description: '我们共同坚持的目标。',
+              href: '/tentang#objektif',
+            },
+          ],
+        },
+        {
+          title: '治理架构',
+          items: [
+            {
+              icon: 'portfolio',
+              title: '合作社理事会',
+              description: '认识 9 名理事与审计委员会。',
+              href: '/tentang#pengurusan',
+            },
+            {
+              icon: 'checkCircle',
+              title: '合作社原则',
+              description: '每项决策背后的价值。',
+              href: '/tentang#prinsip',
+            },
+          ],
+        },
+      ],
     },
   },
   {
     id: 'keahlian',
-    label: { ms: 'Keahlian', en: 'Membership' },
+    label: { ms: 'Keahlian', en: 'Membership', zh: '会员资格' },
     description: {
       ms: 'Syarat, faedah dan cara menyertai KOPEM',
       en: 'Requirements, benefits and how to join KOPEM',
+      zh: '入会条件、福利与加入方式',
     },
     pathPrefix: '/keahlian',
     layout: 'list',
@@ -256,14 +300,57 @@ const definitions: readonly MenuDefinition[] = [
           ],
         },
       ],
+      zh: [
+        {
+          title: '成为会员',
+          items: [
+            {
+              icon: 'checkCircle',
+              title: '入会条件',
+              description: '谁有资格加入 KOPEM。',
+              href: '/keahlian#syarat',
+            },
+            {
+              icon: 'chartPie',
+              title: '会员福利',
+              description: '每位会员享有七项福利。',
+              href: '/keahlian#faedah',
+            },
+            {
+              icon: 'badge',
+              title: '会费与股份',
+              description: '付款与合作社资本信息。',
+              href: '/keahlian#yuran',
+            },
+          ],
+        },
+        {
+          title: '指南',
+          items: [
+            {
+              icon: 'arrowPath',
+              title: '如何加入',
+              description: '成为会员的四个简单步骤。',
+              href: '/keahlian#cara-daftar',
+            },
+            {
+              icon: 'questionMark',
+              title: '常见问题',
+              description: '常见问题的解答。',
+              href: '/soalan-lazim',
+            },
+          ],
+        },
+      ],
     },
   },
   {
     id: 'perkhidmatan',
-    label: { ms: 'Perkhidmatan', en: 'Services' },
+    label: { ms: 'Perkhidmatan', en: 'Services', zh: '服务' },
     description: {
       ms: 'Perancangan jangka pendek, sederhana dan panjang KOPEM',
       en: 'KOPEM plans for the short, medium and long term',
+      zh: 'KOPEM 的短期、中期与长期规划',
     },
     pathPrefix: '/perkhidmatan',
     layout: 'cards',
@@ -328,14 +415,45 @@ const definitions: readonly MenuDefinition[] = [
           ],
         },
       ],
+      zh: [
+        {
+          items: [
+            {
+              href: '/perkhidmatan#jangka-pendek',
+              title: '短期',
+              description: '汽车配件、洗车、伊斯兰保险与流动维修。',
+              image: plans,
+            },
+            {
+              href: '/perkhidmatan#jangka-sederhana',
+              title: '中期',
+              description: '自有电召车应用、民宿与旅行社。',
+              image: brochure,
+            },
+            {
+              href: '/perkhidmatan#jangka-panjang',
+              title: '长期',
+              description: '车辆租购、维修厂、经销商与伊斯兰融资。',
+              image: presentation,
+            },
+            {
+              href: '/keahlian#faedah',
+              title: '会员福利',
+              description: '面向 KOPEM 社群的经济机会与支持。',
+              image: benefits,
+            },
+          ],
+        },
+      ],
     },
   },
   {
     id: 'sumber',
-    label: { ms: 'Sumber', en: 'Resources' },
+    label: { ms: 'Sumber', en: 'Resources', zh: '资源' },
     description: {
       ms: 'Dokumen rasmi, sijil dan maklumat hubungan',
       en: 'Official documents, certificate and contact details',
+      zh: '官方文件、证书与联系方式',
     },
     layout: 'list',
     sections: {
@@ -411,6 +529,42 @@ const definitions: readonly MenuDefinition[] = [
           ],
         },
       ],
+      zh: [
+        {
+          title: '文件',
+          items: [
+            {
+              icon: 'documentChartBar',
+              title: '文件与证书',
+              description: '宣传册、演示文稿与注册证书。',
+              href: '/dokumen',
+            },
+            {
+              icon: 'email',
+              title: '联系我们',
+              description: 'KOPEM 代表与联系方式。',
+              href: '/hubungi',
+            },
+          ],
+        },
+        {
+          title: '下载',
+          items: [
+            {
+              icon: 'download',
+              title: 'KOPEM 宣传册',
+              description: '下载 PDF 版宣传册。',
+              href: '/brochure-kopem.pdf',
+            },
+            {
+              icon: 'download',
+              title: 'KOPEM 演示文稿',
+              description: '下载 KOPEM 演示幻灯片。',
+              href: '/pembentangan-kopem.pdf',
+            },
+          ],
+        },
+      ],
     },
   },
 ];
@@ -451,18 +605,56 @@ export function getMenus(lang: Lang): Menu[] {
 
 /** Plain top-level links rendered after the mega menus. */
 export function getNavLinks(lang: Lang): NavLink[] {
-  return lang === 'ms'
-    ? [
-        { href: '/daftar', label: 'Daftar' },
-        { href: '/hubungi', label: 'Hubungi Kami' },
-      ]
-    : [
-        { href: '/daftar', label: 'Register' },
-        { href: '/hubungi', label: 'Contact' },
-      ];
+  if (lang === 'ms') {
+    return [
+      { href: '/daftar', label: 'Daftar' },
+      { href: '/hubungi', label: 'Hubungi Kami' },
+    ];
+  }
+  if (lang === 'zh') {
+    return [
+      { href: '/daftar', label: '注册' },
+      { href: '/hubungi', label: '联系我们' },
+    ];
+  }
+  return [
+    { href: '/daftar', label: 'Register' },
+    { href: '/hubungi', label: 'Contact' },
+  ];
 }
 
 export function getFooterLinks(lang: Lang): { title: string; links: NavLink[] }[] {
+  if (lang === 'zh') {
+    return [
+      {
+        title: '合作社',
+        links: [
+          { href: '/tentang', label: '关于 KOPEM' },
+          { href: '/tentang#sejarah', label: '我们的历史' },
+          { href: '/tentang#visi-misi', label: '愿景与使命' },
+          { href: '/tentang#pengurusan', label: '管理层' },
+        ],
+      },
+      {
+        title: '会员',
+        links: [
+          { href: '/daftar', label: '立即注册' },
+          { href: '/keahlian', label: '会员资格' },
+          { href: '/keahlian#faedah', label: '会员福利' },
+          { href: '/keahlian#yuran', label: '会费与股份' },
+          { href: '/soalan-lazim', label: '常见问题' },
+        ],
+      },
+      {
+        title: '更多',
+        links: [
+          { href: '/perkhidmatan', label: '服务与规划' },
+          { href: '/dokumen', label: '文件与证书' },
+          { href: '/hubungi', label: '联系我们' },
+        ],
+      },
+    ];
+  }
   return lang === 'ms'
     ? [
         {

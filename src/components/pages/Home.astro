@@ -8,7 +8,7 @@ import CtaBand from '@common/CtaBand.astro';
 import logo from '@images/kopem/logo.webp';
 import sijil from '@images/kopem/sijil.webp';
 import { kopem } from '@/data/kopem';
-import { localizePath, type Lang } from '@/i18n';
+import { localizePath, type Lang, pick } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -96,7 +96,7 @@ const site = kopem(lang).site;
                   {site.registration}
                 </span>
                 <span class="block text-xs font-semibold">
-                  {lang === 'ms' ? 'Koperasi Berdaftar' : 'Registered Cooperative'}
+                  {pick(lang, 'Koperasi Berdaftar', 'Registered Cooperative', '已注册合作社')}
                 </span>
               </span>
             </div>
@@ -126,7 +126,7 @@ const site = kopem(lang).site;
       <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-6">
           <SectionHeading
-            eyebrow={lang === 'ms' ? 'SIAPA KAMI' : 'WHO WE ARE'}
+            eyebrow={pick(lang, 'SIAPA KAMI', 'WHO WE ARE', '关于我们')}
             title={c.introTitle}
             body={c.introBody}
           />
@@ -136,7 +136,7 @@ const site = kopem(lang).site;
               variant="secondary"
               className="px-6"
             >
-              {lang === 'ms' ? 'Ketahui lebih lanjut' : 'Learn more'}
+              {pick(lang, 'Ketahui lebih lanjut', 'Learn more', '了解更多')}
               <Icon name="chevronRight" class="size-4" />
             </Button>
           </div>
@@ -167,7 +167,7 @@ const site = kopem(lang).site;
   <section class="section-pad bg-cream-deep">
     <div class="container-site">
       <SectionHeading
-        eyebrow={lang === 'ms' ? 'CARA MENYERTAI' : 'HOW TO JOIN'}
+        eyebrow={pick(lang, 'CARA MENYERTAI', 'HOW TO JOIN', '加入步骤')}
         title={c.journeyTitle}
         body={c.journeyBody}
         align="center"
@@ -246,7 +246,7 @@ const site = kopem(lang).site;
           />
           <div class="mt-7">
             <Button href={localizePath('/dokumen#sijil', lang)} variant="secondary">
-              {lang === 'ms' ? 'Lihat dokumen' : 'View document'}
+              {pick(lang, 'Lihat dokumen', 'View document', '查看文件')}
               <Icon name="chevronRight" class="size-4" />
             </Button>
           </div>

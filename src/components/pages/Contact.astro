@@ -4,7 +4,7 @@ import PageHero from '@common/PageHero.astro';
 import SectionHeading from '@common/SectionHeading.astro';
 import Icon from '@ui/icons/Icon.astro';
 import { kopem } from '@/data/kopem';
-import { type Lang } from '@/i18n';
+import { type Lang, pick } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -18,7 +18,7 @@ const phoneHref = (phone: string) => `tel:+${phone.replace(/[^\d]/g, '')}`;
 
 <BaseLayout
   lang={lang}
-  title={lang === 'ms' ? 'Hubungi Kami' : 'Contact Us'}
+  title={pick(lang, 'Hubungi Kami', 'Contact Us', '联系我们')}
   description={c.intro}
 >
   <PageHero eyebrow={c.eyebrow} title={c.title} body={c.intro} />
@@ -63,7 +63,7 @@ const phoneHref = (phone: string) => `tel:+${phone.replace(/[^\d]/g, '')}`;
             <Icon name="checkCircle" class="size-5" />
           </span>
           <p class="mt-6 text-xs font-semibold tracking-wide text-muted uppercase">
-            {lang === 'ms' ? 'Status Keahlian' : 'Membership status'}
+            {pick(lang, 'Status Keahlian', 'Membership status', '会员状态')}
           </p>
           <p class="mt-2 text-sm font-medium text-navy-900">{c.note}</p>
           <p class="mt-2 text-xs text-muted">{site.registration}</p>

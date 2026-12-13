@@ -10,7 +10,7 @@ import plansImage from '@images/kopem/slide-plans.webp';
 import brochureImage from '@images/kopem/brochure-1.webp';
 import presentationImage from '@images/kopem/brochure-2.webp';
 import { kopem } from '@/data/kopem';
-import { localizePath, withBase, type Lang } from '@/i18n';
+import { localizePath, withBase, type Lang, pick } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -23,12 +23,12 @@ const images = [plansImage, brochureImage, presentationImage];
 
 <BaseLayout
   lang={lang}
-  title={lang === 'ms' ? 'Perkhidmatan & Perancangan' : 'Services & Plans'}
+  title={pick(lang, 'Perkhidmatan & Perancangan', 'Services & Plans', '服务与规划')}
   description={c.intro}
 >
   <PageHero eyebrow={c.eyebrow} title={c.title} body={c.intro}>
     <Button href={localizePath('/dokumen', lang)} variant="secondary">
-      {lang === 'ms' ? 'Muat turun brosur' : 'Download the brochure'}
+      {pick(lang, 'Muat turun brosur', 'Download the brochure', '下载宣传册')}
       <Icon name="download" class="size-4" />
     </Button>
   </PageHero>
@@ -85,21 +85,19 @@ const images = [plansImage, brochureImage, presentationImage];
   <section class="section-pad bg-white">
     <div class="container-site">
       <SectionHeading
-        eyebrow={lang === 'ms' ? 'DOKUMEN RUJUKAN' : 'REFERENCE DOCUMENTS'}
-        title={lang === 'ms' ? 'Ketahui lebih lanjut tentang KOPEM' : 'Learn more about KOPEM'}
-        body={lang === 'ms'
-          ? 'Brosur dan pembentangan KOPEM mengandungi maklumat lengkap mengenai koperasi.'
-          : 'The KOPEM brochure and presentation contain full details about the cooperative.'}
+        eyebrow={pick(lang, 'DOKUMEN RUJUKAN', 'REFERENCE DOCUMENTS', '参考文件')}
+        title={pick(lang, 'Ketahui lebih lanjut tentang KOPEM', 'Learn more about KOPEM', '进一步了解 KOPEM')}
+        body={pick(lang, 'Brosur dan pembentangan KOPEM mengandungi maklumat lengkap mengenai koperasi.', 'The KOPEM brochure and presentation contain full details about the cooperative.', 'KOPEM 宣传册与演示文稿包含合作社的完整信息。')}
         align="center"
       />
       <div class="mx-auto mt-10 flex max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
         <Button href={withBase('/brochure-kopem.pdf')} variant="secondary" target="_blank">
           <Icon name="download" class="size-4" />
-          {lang === 'ms' ? 'Brosur KOPEM' : 'KOPEM Brochure'}
+          {pick(lang, 'Brosur KOPEM', 'KOPEM Brochure', 'KOPEM 宣传册')}
         </Button>
         <Button href={withBase('/pembentangan-kopem.pdf')} variant="secondary" target="_blank">
           <Icon name="download" class="size-4" />
-          {lang === 'ms' ? 'Pembentangan KOPEM' : 'KOPEM Presentation'}
+          {pick(lang, 'Pembentangan KOPEM', 'KOPEM Presentation', 'KOPEM 演示文稿')}
         </Button>
       </div>
     </div>

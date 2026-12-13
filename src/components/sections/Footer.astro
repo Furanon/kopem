@@ -4,7 +4,7 @@ import logo from '@images/kopem/logo.webp';
 import LanguageToggle from '@common/LanguageToggle.astro';
 import { kopem } from '@/data/kopem';
 import { getFooterLinks } from '@/navigation';
-import { langFromPath, localizePath, strings, type Lang } from '@/i18n';
+import { langFromPath, localizePath, strings, type Lang, pick } from '@/i18n';
 
 interface Props {
   lang?: Lang;
@@ -92,7 +92,7 @@ const pathname = Astro.url.pathname;
     <div class="flex flex-col gap-4 py-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
       <p>
         © {year} KOPEM. {s.footer.copyright}.
-        {lang === 'ms' ? 'Dibangunkan untuk warga KOPEM.' : 'Built for the KOPEM community.'}
+        {pick(lang, 'Dibangunkan untuk warga KOPEM.', 'Built for the KOPEM community.', '为 KOPEM 社群而建。')}
       </p>
       <div class="flex items-center gap-4">
         <LanguageToggle lang={lang} pathname={pathname} />

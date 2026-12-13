@@ -8,7 +8,7 @@ import Button from '@ui/Button.astro';
 import Icon from '@ui/icons/Icon.astro';
 import certificate from '@images/kopem/sijil.webp';
 import { kopem } from '@/data/kopem';
-import { localizePath, type Lang } from '@/i18n';
+import { localizePath, type Lang, pick } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -20,7 +20,7 @@ const c = kopem(lang).documents;
 
 <BaseLayout
   lang={lang}
-  title={lang === 'ms' ? 'Dokumen & Sijil' : 'Documents & Certificate'}
+  title={pick(lang, 'Dokumen & Sijil', 'Documents & Certificate', '文件与证书')}
   description={c.intro}
 >
   <PageHero eyebrow={c.eyebrow} title={c.title} body={c.intro} />
@@ -49,12 +49,8 @@ const c = kopem(lang).documents;
                   className="w-full px-4 py-2 text-xs"
                 >
                   {item.href.endsWith('.pdf')
-                    ? lang === 'ms'
-                      ? 'Muat turun PDF'
-                      : 'Download PDF'
-                    : lang === 'ms'
-                      ? 'Lihat sijil'
-                      : 'View certificate'}
+                    ? pick(lang, 'Muat turun PDF', 'Download PDF', '下载 PDF')
+                    : pick(lang, 'Lihat sijil', 'View certificate', '查看证书')}
                   <Icon name="download" class="size-4" />
                 </Button>
               </div>
@@ -68,7 +64,7 @@ const c = kopem(lang).documents;
   <section id="sijil" class="section-pad scroll-mt-32 bg-white">
     <div class="container-site">
       <SectionHeading
-        eyebrow={lang === 'ms' ? 'DOKUMEN RASMI' : 'OFFICIAL DOCUMENT'}
+        eyebrow={pick(lang, 'DOKUMEN RASMI', 'OFFICIAL DOCUMENT', '官方文件')}
         title={c.certificateTitle}
         body={c.certificateBody}
         align="center"

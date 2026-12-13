@@ -4,7 +4,7 @@ import PageHero from '@common/PageHero.astro';
 import Button from '@ui/Button.astro';
 import Icon from '@ui/icons/Icon.astro';
 import { kopem } from '@/data/kopem';
-import { localizePath, type Lang } from '@/i18n';
+import { localizePath, type Lang, pick } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -20,14 +20,14 @@ const c = kopem(lang).registration;
 const WHATSAPP_NUMBER = '60196425525';
 const WHATSAPP_DISPLAY = '+6019-642 5525';
 const WHATSAPP_RECIPIENT =
-  lang === 'ms' ? 'Radzwan — Bendahari KOPEM' : 'Radzwan — KOPEM Treasurer';
+  pick(lang, 'Radzwan — Bendahari KOPEM', 'Radzwan — KOPEM Treasurer', 'Radzwan — KOPEM 司库');
 const inputClass =
   'w-full rounded-xl border-line bg-white px-4 py-3 text-sm text-ink shadow-sm placeholder:text-slate-400 focus:border-brand-500 focus:ring-brand-500';
 ---
 
 <BaseLayout
   lang={lang}
-  title={lang === 'ms' ? 'Daftar Keahlian' : 'Membership Registration'}
+  title={pick(lang, 'Daftar Keahlian', 'Membership Registration', '会员注册')}
   description={c.intro}
 >
   <PageHero eyebrow={c.eyebrow} title={c.title} body={c.intro} />
@@ -142,9 +142,7 @@ const inputClass =
             <noscript>
               <p class="mt-4 text-sm text-red-700">
                 {
-                  lang === 'ms'
-                    ? 'Sila aktifkan JavaScript untuk menghantar mesej WhatsApp.'
-                    : 'Please enable JavaScript to send the WhatsApp message.'
+                  pick(lang, 'Sila aktifkan JavaScript untuk menghantar mesej WhatsApp.', 'Please enable JavaScript to send the WhatsApp message.', '请启用 JavaScript 以发送 WhatsApp 消息。')
                 }
               </p>
             </noscript>
@@ -159,7 +157,7 @@ const inputClass =
         <div class="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p class="text-xs text-muted">{c.personalDataNote}</p>
           <Button href={localizePath('/keahlian', lang)} variant="secondary" className="px-5 py-2 text-xs">
-            {lang === 'ms' ? 'Faedah keahlian' : 'Membership benefits'}
+            {pick(lang, 'Faedah keahlian', 'Membership benefits', '会员福利')}
             <Icon name="chevronRight" class="size-4" />
           </Button>
         </div>

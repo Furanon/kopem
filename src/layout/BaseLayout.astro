@@ -5,14 +5,7 @@ import { ClientRouter } from 'astro:transitions';
 import { SEO, type Props as SEOProps } from 'astro-seo';
 import { AstroFont } from 'astro-font';
 import '@styles/global.css';
-import {
-  barePath,
-  langFromPath,
-  localizePath,
-  strings,
-  withBase,
-  type Lang,
-} from '@/i18n';
+import { barePath, langFromPath, localizePath, strings, withBase, type Lang, pick } from '@/i18n';
 import { kopem } from '@/data/kopem';
 
 interface Props {
@@ -39,6 +32,10 @@ const malayUrl = new URL(
   localizePath(barePath(Astro.url.pathname), 'ms'),
   Astro.site ?? Astro.url.origin
 ).href;
+const chineseUrl = new URL(
+  localizePath(barePath(Astro.url.pathname), 'zh'),
+  Astro.site ?? Astro.url.origin
+).href;
 
 const pageTitle =
   seo?.title ??
@@ -50,7 +47,7 @@ const socialImage = new URL(
 ).href;
 ---
 
-<html lang={lang === 'ms' ? 'ms-MY' : 'en'} class="scroll-pt-32">
+<html lang={pick(lang, 'ms-MY', 'en', 'zh-Hans')} class="scroll-pt-32">
   <head>
     <SEO
       charset="utf-8"
@@ -66,7 +63,7 @@ const socialImage = new URL(
         },
         optional: {
           description: pageDescription,
-          locale: lang === 'ms' ? 'ms_MY' : 'en_US',
+          locale: pick(lang, 'ms_MY', 'en_US', 'zh_CN'),
           siteName: 'KOPEM',
         },
       }}
@@ -84,6 +81,7 @@ const socialImage = new URL(
           { rel: 'manifest', href: withBase('/manifest.webmanifest') },
           { rel: 'alternate', hreflang: 'ms-MY', href: malayUrl },
           { rel: 'alternate', hreflang: 'en', href: englishUrl },
+          { rel: 'alternate', hreflang: 'zh-Hans', href: chineseUrl },
           { rel: 'alternate', hreflang: 'x-default', href: malayUrl },
         ],
         meta: [

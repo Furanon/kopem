@@ -7,6 +7,7 @@
 import { Image } from 'astro:assets';
 import Icon from '@ui/icons/Icon.astro';
 import type { Lang } from '@/i18n';
+  import { pick } from '@/i18n';
 import type { Menu } from '@/navigation';
 
 interface Props {
@@ -31,7 +32,7 @@ const isActive =
     ]}
     aria-haspopup="menu"
     aria-expanded="false"
-    aria-label={`${menu.label} — ${lang === 'ms' ? 'Bahasa Melayu' : 'English'}`}
+    aria-label={`${menu.label} — ${pick(lang, 'Bahasa Melayu', 'English', '中文')}`}
   >
     {menu.label}
     <Icon name="arrowDownRight" class="size-3.5 text-muted" />

@@ -24,7 +24,9 @@ const label = strings(lang).nav.languageLabel;
       <a
         href={localizePath(pathname, option.code)}
         lang={option.code}
-        hreflang={option.code === 'ms' ? 'ms-MY' : 'en'}
+        hreflang={
+          option.code === 'ms' ? 'ms-MY' : option.code === 'zh' ? 'zh-Hans' : 'en'
+        }
         aria-current={option.code === lang ? 'true' : undefined}
         title={option.name}
         class:list={[
