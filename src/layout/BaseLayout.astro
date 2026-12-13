@@ -76,7 +76,12 @@ const socialImage = new URL(
       }}
       extend={{
         link: [
-          { rel: 'icon', href: withBase('/icon.svg'), type: 'image/svg+xml' },
+          {
+            rel: 'icon',
+            href: withBase('/favicon.png'),
+            type: 'image/png',
+            sizes: '64x64',
+          },
           { rel: 'apple-touch-icon', href: withBase('/apple-touch-icon.png') },
           { rel: 'manifest', href: withBase('/manifest.webmanifest') },
           { rel: 'alternate', hreflang: 'ms-MY', href: malayUrl },
