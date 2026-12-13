@@ -1,0 +1,200 @@
+---
+import BaseLayout from '@layout/BaseLayout.astro';
+import PageHero from '@common/PageHero.astro';
+import Button from '@ui/Button.astro';
+import Icon from '@ui/icons/Icon.astro';
+import { kopem } from '@/data/kopem';
+import { localizePath, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = kopem(lang).registration;
+
+/**
+ * Single place to change who receives registration messages.
+ * Digits only, with country code (Malaysia = 60).
+ */
+const WHATSAPP_NUMBER = '60196425525';
+const WHATSAPP_DISPLAY = '+6019-642 5525';
+const WHATSAPP_RECIPIENT =
+  lang === 'ms' ? 'Radzwan — Bendahari KOPEM' : 'Radzwan — KOPEM Treasurer';
+const inputClass =
+  'w-full rounded-xl border-line bg-white px-4 py-3 text-sm text-ink shadow-sm placeholder:text-slate-400 focus:border-brand-500 focus:ring-brand-500';
+---
+
+<BaseLayout
+  lang={lang}
+  title={lang === 'ms' ? 'Daftar Keahlian' : 'Membership Registration'}
+  description={c.intro}
+>
+  <PageHero eyebrow={c.eyebrow} title={c.title} body={c.intro} />
+
+  <section class="section-pad bg-cream">
+    <div class="container-site">
+      <div class="mx-auto max-w-2xl">
+        <div class="rounded-3xl border border-line bg-white p-6 shadow-lg shadow-navy-950/5 sm:p-10">
+          <div class="mb-8 flex items-center gap-4 border-b border-line pb-6">
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/15 text-[#128C4A]">
+              <Icon name="chatBubble" class="size-6" />
+            </span>
+            <div>
+              <p class="text-xs font-semibold tracking-wide text-muted uppercase">
+                {c.recipientLabel}
+              </p>
+              <p class="dm-sans mt-1 text-sm font-bold text-navy-900">
+                {WHATSAPP_RECIPIENT} · {WHATSAPP_DISPLAY}
+              </p>
+            </div>
+          </div>
+
+          <form
+            id="registration-form"
+            data-wa={WHATSAPP_NUMBER}
+            data-intro={c.messageIntro}
+            data-full-label={c.fullName}
+            data-nric-label={c.nric}
+            data-wa-label={c.whatsapp}
+          >
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="first-name" class="mb-2 block text-sm font-semibold text-navy-900">
+                  {c.firstName} <span class="text-red-600">*</span>
+                </label>
+                <input
+                  id="first-name"
+                  name="firstName"
+                  type="text"
+                  autocomplete="given-name"
+                  required
+                  maxlength="60"
+                  placeholder={c.firstNamePlaceholder}
+                  class={inputClass}
+                />
+              </div>
+              <div>
+                <label for="last-name" class="mb-2 block text-sm font-semibold text-navy-900">
+                  {c.lastName} <span class="text-red-600">*</span>
+                </label>
+                <input
+                  id="last-name"
+                  name="lastName"
+                  type="text"
+                  autocomplete="family-name"
+                  required
+                  maxlength="60"
+                  placeholder={c.lastNamePlaceholder}
+                  class={inputClass}
+                />
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <label for="nric" class="mb-2 block text-sm font-semibold text-navy-900">
+                {c.nric} <span class="text-red-600">*</span>
+              </label>
+              <input
+                id="nric"
+                name="nric"
+                type="text"
+                inputmode="text"
+                required
+                minlength="8"
+                maxlength="20"
+                pattern="[A-Za-z0-9\- ]{8,20}"
+                placeholder={c.nricPlaceholder}
+                class={inputClass}
+              />
+              <p class="mt-2 text-xs leading-relaxed text-muted">{c.nricHint}</p>
+            </div>
+
+            <div class="mt-5">
+              <label for="whatsapp" class="mb-2 block text-sm font-semibold text-navy-900">
+                {c.whatsapp} <span class="text-red-600">*</span>
+              </label>
+              <input
+                id="whatsapp"
+                name="whatsapp"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+                minlength="9"
+                maxlength="20"
+                pattern="[+0-9\- ]{9,20}"
+                placeholder={c.whatsappPlaceholder}
+                class={inputClass}
+              />
+              <p class="mt-2 text-xs leading-relaxed text-muted">{c.whatsappHint}</p>
+            </div>
+
+            <button
+              type="submit"
+              class="mt-8 flex w-full items-center justify-center gap-3 rounded-xl bg-[#25D366] px-6 py-4 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#1ebe5d] focus-visible:outline-offset-2"
+            >
+              <Icon name="chatBubble" class="size-5" />
+              {c.submit}
+              <span aria-hidden="true">↗</span>
+            </button>
+
+            <noscript>
+              <p class="mt-4 text-sm text-red-700">
+                {
+                  lang === 'ms'
+                    ? 'Sila aktifkan JavaScript untuk menghantar mesej WhatsApp.'
+                    : 'Please enable JavaScript to send the WhatsApp message.'
+                }
+              </p>
+            </noscript>
+          </form>
+
+          <div class="mt-8 flex gap-3 rounded-xl border border-line bg-cream p-4">
+            <Icon name="info" class="mt-0.5 size-5 shrink-0 text-brand-600" />
+            <p class="text-xs leading-relaxed text-muted">{c.note}</p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <p class="text-xs text-muted">{c.personalDataNote}</p>
+          <Button href={localizePath('/keahlian', lang)} variant="secondary" className="px-5 py-2 text-xs">
+            {lang === 'ms' ? 'Faedah keahlian' : 'Membership benefits'}
+            <Icon name="chevronRight" class="size-4" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const form = document.getElementById('registration-form') as HTMLFormElement | null;
+    if (!form) return;
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const d = form.dataset;
+      const data = new FormData(form);
+      const firstName = String(data.get('firstName') ?? '').trim();
+      const lastName = String(data.get('lastName') ?? '').trim();
+      const nric = String(data.get('nric') ?? '').trim();
+      const whatsapp = String(data.get('whatsapp') ?? '').trim();
+
+      const message = [
+        d.intro,
+        '',
+        `${d.fullLabel}: ${firstName} ${lastName}`,
+        `${d.nricLabel}: ${nric}`,
+        `${d.waLabel}: ${whatsapp}`,
+      ].join('\n');
+
+      const url = `https://wa.me/${d.wa}?text=${encodeURIComponent(message)}`;
+      const opened = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!opened) window.location.href = url;
+    });
+  });
+</script>

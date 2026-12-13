@@ -154,6 +154,27 @@ export interface KopemContent {
     body: string;
     cta: string;
   };
+  registration: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    firstName: string;
+    lastName: string;
+    fullName: string;
+    nric: string;
+    whatsapp: string;
+    firstNamePlaceholder: string;
+    lastNamePlaceholder: string;
+    nricPlaceholder: string;
+    whatsappPlaceholder: string;
+    nricHint: string;
+    whatsappHint: string;
+    submit: string;
+    note: string;
+    recipientLabel: string;
+    messageIntro: string;
+    personalDataNote: string;
+  };
 }
 
 export const content: Record<Lang, KopemContent> = {
@@ -550,6 +571,29 @@ export const content: Record<Lang, KopemContent> = {
       body: 'Maaf, halaman yang anda cari tidak wujud atau telah dipindahkan.',
       cta: 'Kembali ke laman utama',
     },
+    registration: {
+      eyebrow: 'PENDAFTARAN KEAHLIAN',
+      title: 'Daftar sebagai anggota KOPEM',
+      intro:
+        'Lengkapkan maklumat di bawah. Mesej akan terus dihantar melalui WhatsApp kepada wakil KOPEM untuk tindakan selanjutnya.',
+      firstName: 'Nama pertama',
+      lastName: 'Nama terakhir',
+      fullName: 'Nama penuh',
+      nric: 'No. Kad Pengenalan (NRIC)',
+      whatsapp: 'Nombor WhatsApp',
+      firstNamePlaceholder: 'Contoh: Hasbullah',
+      lastNamePlaceholder: 'Contoh: Mohamad Salih',
+      nricPlaceholder: 'Contoh: 900101-12-1234',
+      whatsappPlaceholder: 'Contoh: +6018-206 7080',
+      nricHint: 'Gunakan format NRIC anda yang biasa, dengan atau tanpa tanda sempang.',
+      whatsappHint: 'Pastikan nombor ini aktif di WhatsApp supaya kami dapat menghubungi anda.',
+      submit: 'Hantar melalui WhatsApp',
+      note: 'Selepas mesej dihantar, wakil KOPEM akan menghubungi anda untuk langkah seterusnya.',
+      recipientLabel: 'Mesej akan dihantar kepada',
+      messageIntro: 'Assalamualaikum. Saya ingin mendaftar sebagai anggota KOPEM.',
+      personalDataNote:
+        'Maklumat peribadi anda hanya digunakan untuk urusan pendaftaran keahlian KOPEM.',
+    },
   },
   en: {
     site: {
@@ -942,6 +986,29 @@ export const content: Record<Lang, KopemContent> = {
       title: 'Page not found',
       body: 'Sorry, the page you are looking for does not exist or has moved.',
       cta: 'Back to home',
+    },
+    registration: {
+      eyebrow: 'MEMBERSHIP REGISTRATION',
+      title: 'Register as a KOPEM member',
+      intro:
+        'Fill in the details below. Your message will be sent straight to a KOPEM representative on WhatsApp for next steps.',
+      firstName: 'First name',
+      lastName: 'Last name',
+      fullName: 'Full name',
+      nric: 'NRIC number',
+      whatsapp: 'WhatsApp number',
+      firstNamePlaceholder: 'e.g. Hasbullah',
+      lastNamePlaceholder: 'e.g. Mohamad Salih',
+      nricPlaceholder: 'e.g. 900101-12-1234',
+      whatsappPlaceholder: 'e.g. +6018-206 7080',
+      nricHint: 'Use your usual NRIC format, with or without dashes.',
+      whatsappHint: 'Make sure this number is active on WhatsApp so we can reach you.',
+      submit: 'Send via WhatsApp',
+      note: 'After the message is sent, a KOPEM representative will contact you for the next steps.',
+      recipientLabel: 'Your message will go to',
+      messageIntro: 'Hello. I would like to register as a member of KOPEM.',
+      personalDataNote:
+        'Your personal details are used only for KOPEM membership registration.',
     },
   },
 };

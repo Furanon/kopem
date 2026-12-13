@@ -31,6 +31,7 @@ Node 22+ is required. `pnpm` is available at `/Users/o/Desktop/W2AW/bin/pnpm`.
 | `src/data/kopem.ts` | All editorial copy in both languages (source: KOPEM brochure, slides and certificate) |
 | `src/navigation.ts` | Mega menus, footer link columns and menu card images |
 | `src/components/pages/` | One component per page; each receives `lang="ms"` or `lang="en"` |
+| `src/components/pages/Register.astro` | Minimal registration form; `WHATSAPP_NUMBER` sets the message recipient |
 | `src/pages/index.astro`, `src/pages/[...slug].astro` | Bahasa Melayu routes |
 | `src/pages/en/` | The same routes in English |
 | `src/components/sections/Navbar.astro` | Floating navigation with Preline mega menus and language toggle |

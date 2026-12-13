@@ -25,8 +25,8 @@ const c = kopem(lang).membership;
     <Button href="#syarat" variant="secondary">
       {lang === 'ms' ? 'Semak syarat' : 'Check requirements'}
     </Button>
-    <Button href="#cara-daftar">
-      {lang === 'ms' ? 'Cara daftar' : 'How to join'}
+    <Button href={localizePath('/daftar', lang)}>
+      {lang === 'ms' ? 'Daftar sekarang' : 'Register now'}
     </Button>
   </PageHero>
 

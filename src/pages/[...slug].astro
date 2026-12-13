@@ -6,6 +6,7 @@ import Services from '@/components/pages/Services.astro';
 import Faq from '@/components/pages/Faq.astro';
 import Contact from '@/components/pages/Contact.astro';
 import Documents from '@/components/pages/Documents.astro';
+import Register from '@/components/pages/Register.astro';
 
 export function getStaticPaths() {
   return [
@@ -15,6 +16,7 @@ export function getStaticPaths() {
     'soalan-lazim',
     'hubungi',
     'dokumen',
+    'daftar',
   ].map(slug => ({ params: { slug } }));
 }
 
@@ -25,6 +27,7 @@ const pages = {
   'soalan-lazim': Faq,
   hubungi: Contact,
   dokumen: Documents,
+  daftar: Register,
 } as const;
 
 const { slug } = Astro.params;

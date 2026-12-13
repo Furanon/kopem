@@ -452,8 +452,14 @@ export function getMenus(lang: Lang): Menu[] {
 /** Plain top-level links rendered after the mega menus. */
 export function getNavLinks(lang: Lang): NavLink[] {
   return lang === 'ms'
-    ? [{ href: '/hubungi', label: 'Hubungi Kami' }]
-    : [{ href: '/hubungi', label: 'Contact' }];
+    ? [
+        { href: '/daftar', label: 'Daftar' },
+        { href: '/hubungi', label: 'Hubungi Kami' },
+      ]
+    : [
+        { href: '/daftar', label: 'Register' },
+        { href: '/hubungi', label: 'Contact' },
+      ];
 }
 
 export function getFooterLinks(lang: Lang): { title: string; links: NavLink[] }[] {
@@ -471,6 +477,7 @@ export function getFooterLinks(lang: Lang): { title: string; links: NavLink[] }[
         {
           title: 'Anggota',
           links: [
+            { href: '/daftar', label: 'Daftar Sekarang' },
             { href: '/keahlian', label: 'Keahlian' },
             { href: '/keahlian#faedah', label: 'Faedah Anggota' },
             { href: '/keahlian#yuran', label: 'Yuran & Syer' },
@@ -499,6 +506,7 @@ export function getFooterLinks(lang: Lang): { title: string; links: NavLink[] }[
         {
           title: 'Members',
           links: [
+            { href: '/daftar', label: 'Register Now' },
             { href: '/keahlian', label: 'Membership' },
             { href: '/keahlian#faedah', label: 'Member Benefits' },
             { href: '/keahlian#yuran', label: 'Fees & Shares' },
